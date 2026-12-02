@@ -1,0 +1,6 @@
+{
+  "name": "Поле чудес — Իսպաներենի վիկտորինա",
+  "description": "Интерактивная игра «Поле чудес» для изучения испанского языка с армянским переводом по клику: три части (A2–B1 и математические задачи).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

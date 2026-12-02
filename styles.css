@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: 'Outfit', 'Noto Sans Armenian', system-ui, -apple-system, sans-serif;
+  --font-sans: 'DM Sans', 'Noto Sans Armenian', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Outfit', ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0.006em;
+  min-height: 100vh;
+  background-color: #260f14;
+  background-image:
+    radial-gradient(circle at 50% -10%, rgba(245, 158, 11, 0.24), transparent 52%),
+    radial-gradient(circle at 85% 30%, rgba(220, 38, 38, 0.16), transparent 45%),
+    radial-gradient(circle at 12% 88%, rgba(217, 119, 6, 0.18), transparent 48%);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Secret word tile flip */
+.word-tile {
+  perspective: 800px;
+}
+
+.word-tile-inner {
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+}
+
+.word-tile.is-revealed .word-tile-inner {
+  transform: rotateY(180deg);
+}
+
+.word-tile-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.word-tile-back {
+  transform: rotateY(180deg);
+}
+
+/* Smooth wheel rotation */
+.wheel-rotor {
+  transition: transform 1150ms cubic-bezier(0.12, 0.88, 0.22, 1);
+  transform-origin: 160px 160px;
+}
+
+/* Click-to-translate smooth reveal */
+.translation-panel {
+  transition: opacity 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes gentlePop {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-pop {
+  animation: gentlePop 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel-rotor,
+  .word-tile-inner,
+  .translation-panel {
+    transition-duration: 0.01ms !important;
+  }
+  .animate-pop {
+    animation: none !important;
+  }
+}
